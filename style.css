@@ -39,7 +39,7 @@ body {
     padding: 0 24px;
 }
 
-section { padding: 100px 0; }
+section { padding: 100px 0; scroll-margin-top: 76px; }
 
 .section-title {
     font-size: 2rem;
@@ -199,15 +199,18 @@ section { padding: 100px 0; }
 .gallery-main {
     border-radius: var(--radius-sm);
     overflow: hidden;
-    background: var(--bg);
+    background: #0d0d15;
     margin-bottom: 12px;
     border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .gallery-main img {
     width: 100%;
     display: block;
-    max-height: 520px;
-    object-fit: cover;
+    max-height: 560px;
+    object-fit: contain;
 }
 .gallery-thumbs { display: flex; gap: 10px; }
 .gallery-thumbs img {
@@ -220,20 +223,22 @@ section { padding: 100px 0; }
     transition: var(--transition);
     opacity: 0.5;
 }
-.gallery-thumbs img:hover { opacity: 0.8; }
+.gallery-thumbs img:hover { opacity: 0.85; transform: translateY(-2px); }
 .gallery-thumbs img.active { border-color: var(--accent); opacity: 1; }
 
 /* --- 视频 --- */
 .video-section { margin-top: 8px; }
 .video-section h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 16px; color: var(--text); }
-.video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
-.video-grid.single-video { grid-template-columns: 1fr; max-width: 720px; }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.video-grid.single-video { grid-template-columns: 1fr; max-width: 720px; margin: 0 auto; }
 .video-card {
-    background: var(--bg);
+    background: #0d0d15;
     border-radius: var(--radius-sm);
     overflow: hidden;
     border: 1px solid var(--border);
+    transition: var(--transition);
 }
+.video-card:hover { border-color: rgba(99, 102, 241, 0.4); }
 .video-card video,
 .video-card iframe {
     width: 100%;
@@ -246,6 +251,7 @@ section { padding: 100px 0; }
     padding: 10px 14px;
     font-size: 0.85rem;
     color: var(--text-muted);
+    border-top: 1px solid var(--border);
 }
 
 /* --- 关于 --- */
