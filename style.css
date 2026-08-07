@@ -234,9 +234,12 @@ section { padding: 100px 0; }
     overflow: hidden;
     border: 1px solid var(--border);
 }
-.video-card video {
+.video-card video,
+.video-card iframe {
     width: 100%;
     display: block;
+    aspect-ratio: 16 / 9;
+    border: 0;
 }
 .video-card span {
     display: block;
